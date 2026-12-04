@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  // Hide reveal targets and arm the scroll scenes only when script runs and motion is allowed.
+  (function (d) {
+    d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+  })(document.documentElement);
+</script>
+<title>Expenzo · A calm household money tracker for families in Pakistan</title>
+<meta name="description" content="Track household income and expenses in rupees: bank, cash and wallet accounts, budgets that roll over, savings goals and clear reports. Works on your phone like an app.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="canonical" href="https://expenzo-site.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Expenzo">
+<meta property="og:title" content="Expenzo · Your household money, in balance">
+<meta property="og:description" content="A calm, simple way for families in Pakistan to track income and expenses in rupees.">
+<meta property="og:url" content="https://expenzo-site.vercel.app/">
+<meta property="og:image" content="https://expenzo-site.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Expenzo logo, a house-shaped doorway with a balance beam, beside the words: Your household money, in balance.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="Expenzo, back to top">
+    <svg class="nav__mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
+      <rect width="100" height="100" rx="24" fill="#6E8B74"/>
+      <g transform="translate(19 19) scale(.62)">
+        <path d="M50 20 L80 42 V80 H20 V42 Z" stroke="#FFFDFC" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <line x1="50" y1="58" x2="50" y2="47" stroke="#FFFDFC" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="28" y1="58" x2="72" y2="58" stroke="#F4E9DD" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="28" cy="58" r="6" fill="#C7A86B"/><circle cx="72" cy="58" r="6" fill="#C7A86B"/>
+      </g>
+    </svg>
+    <span>Expenzo</span>
+  </a>
+  <nav aria-label="Sections" class="nav__links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn--small" href="https://expenzohome.vercel.app">Open Expenzo</a>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ HERO -->
+<!-- 0.02–0.50 the doorway outline draws itself
+     0.40–0.85 the beam tips from expense-heavy to level; the expense figure counts down
+     0.62      the caption swaps from "this month" to "in balance"  -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__pin">
+    <div class="hero__copy">
+      <p class="eyebrow">Household money tracker · Pakistan</p>
+      <h1 id="hero-title">Your household money, in&nbsp;balance.</h1>
+      <p class="lede">Expenzo is a calm, simple way for families in Pakistan to track income and expenses: every account, budget and savings goal in one place, in rupees.</p>
+      <div class="hero__cta">
+        <a class="btn" href="https://expenzohome.vercel.app">Open Expenzo</a>
+        <span class="badge">Early preview</span>
+      </div>
+    </div>
+
+    <figure class="beam" aria-labelledby="beam-cap">
+      <svg class="beam__svg" viewBox="0 0 100 100" role="img" aria-label="The Expenzo doorway with a balance beam inside. Income on the left, expense on the right.">
+        <path class="beam__ghost" d="M50 10 L88 40 V88 H12 V40 Z" fill="none" stroke="#2E2A25" stroke-opacity=".12" stroke-width="1" stroke-dasharray="1.5 2.5" stroke-linejoin="round"/>
+        <path class="beam__door" pathLength="1" d="M50 10 L88 40 V88 H12 V40 Z" fill="none" stroke="#6E8B74" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="0"/>
+        <line x1="50" y1="58" x2="50" y2="46" stroke="#6E8B74" stroke-width="2.8" stroke-linecap="round"/>
+        <g class="beam__arm" transform="rotate(0 50 58)">
+          <line x1="26" y1="58" x2="74" y2="58" stroke="#C98B6A" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="26" cy="58" r="8" fill="#6E8B74" opacity=".15"/>
+          <circle cx="26" cy="58" r="4" fill="#6E8B74"/>
+          <circle cx="74" cy="58" r="8" fill="#C98B6A" opacity=".15"/>
+          <circle cx="74" cy="58" r="4" fill="#C98B6A"/>
+        </g>
+      </svg>
+      <div class="beam__read">
+        <p class="read read--in">Income <strong class="tnum">Rs 200,000</strong></p>
+        <p class="read read--out">Expense <strong class="tnum" data-expense>Rs 200,000</strong></p>
+      </div>
+      <figcaption id="beam-cap" class="beam__cap"><span data-cap>In balance, and you can see why.</span> <span class="beam__note">Sample figures</span></figcaption>
+    </figure>
+
+    <p class="hero__cue" aria-hidden="true">Scroll</p>
+  </div>
+</section>
+
+<!-- ============================================================ PROBLEM -->
+<section class="problem" aria-labelledby="problem-title">
+  <div class="wrap problem__grid">
+    <div class="problem__copy">
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">Household money lives in too many places.</h2>
+      <p>By the 20th of the month, it's hard to say where it all went. Not because anyone was careless, just because nothing was in one view.</p>
+      <p class="problem__then">Expenzo brings it together.</p>
+    </div>
+    <ul class="notes" aria-label="Where household money usually sits">
+      <li class="note" data-from="-34,26,-7"><span class="note__dot" style="--c:#C7A86B"></span><span><strong>Cash in the drawer</strong><small>Roughly Rs 12,000, give or take</small></span></li>
+      <li class="note" data-from="40,-18,6"><span class="note__dot" style="--c:#6E8B74"></span><span><strong>Salary in the bank</strong><small>Arrives on the 1st, gone by the 25th</small></span></li>
+      <li class="note" data-from="-18,-30,5"><span class="note__dot" style="--c:#C98B6A"></span><span><strong>A mobile wallet</strong><small>Bills, top-ups, small transfers</small></span></li>
+      <li class="note" data-from="30,22,-5"><span class="note__dot" style="--c:#766F66"></span><span><strong>A notebook</strong><small>Who paid for what, if anyone wrote it down</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <p class="eyebrow">What it does</p>
+    <h2 id="features-title">Everything the household spends and earns, in one calm place.</h2>
+  </div>
+
+  <div class="wrap scene" data-scene>
+    <div class="dock" data-dock aria-hidden="true"><div class="phone" data-phone><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens" data-screens></div></div></div>
+
+    <!-- 1 ACCOUNTS -->
+    <article class="step" data-step="accounts">
+      <div class="step__text">
+        <p class="step__num">01 · Accounts</p>
+        <h3>Bank, cash and wallets, side by side.</h3>
+        <p>Add every place money sits. Move money between them with a transfer, so nothing is counted twice, and reconcile an account when you check it against the real balance.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr" data-screen="accounts" aria-label="Sample Accounts screen">
+          <div class="scr__head"><span class="scr__title">Accounts</span><span class="scr__meta">Total</span></div>
+          <p class="scr__big tnum">Rs 159,500</p>
+          <ul class="acc">
+            <li class="acc__row" data-acc="bank"><span class="ava" style="--c:#6E8B74">B</span><span class="acc__name">Bank account<small>Current account</small></span><span class="acc__bal tnum" data-bal>Rs 125,000</span></li>
+            <li class="acc__row" data-acc="cash"><span class="ava" style="--c:#C7A86B">C</span><span class="acc__name">Cash at home<small><span class="tag tag--ok" data-reconciled>Reconciled ✓</span></small></span><span class="acc__bal tnum" data-bal>Rs 28,000</span></li>
+            <li class="acc__row"><span class="ava" style="--c:#C98B6A">W</span><span class="acc__name">Mobile wallet<small>Wallet</small></span><span class="acc__bal tnum">Rs 6,500</span></li>
+          </ul>
+          <div class="coin" data-coin aria-hidden="true">Rs 20,000</div>
+          <p class="scr__foot">Last transfer · <strong class="tnum">Rs 20,000</strong> Bank → Cash</p>
+        </div>
+      </div></div></figure>
+    </article>
+
+    <!-- 2 TRANSACTIONS -->
+    <article class="step" data-step="transactions">
+      <div class="step__text">
+        <p class="step__num">02 · Transactions</p>
+        <h3>Find any rupee.</h3>
+        <p>Search and filter every entry in seconds. Bring in the history you already keep with a Google Sheet import, and export to CSV whenever you want your own copy.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr is-filtered" data-screen="transactions" aria-label="Sample Transactions screen">
+          <div class="scr__head"><span class="scr__title">Transactions</span><span class="scr__meta">November</span></div>
+          <div class="search"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-type>fuel</span><span class="caret" aria-hidden="true"></span></div>
+          <div class="chips"><span class="chip is-on">This month</span><span class="chip is-on" data-chip>Transport</span><span class="chip">Cash</span></div>
+          <ul class="tx">
+            <li class="tx__row"><span class="ava" style="--c:#6E8B74">G</span><span class="tx__name">Groceries<small>Bank account</small></span><span class="tx__amt tnum">− Rs 6,500</span></li>
+            <li class="tx__row" data-match><span class="ava" style="--c:#C98B6A">F</span><span class="tx__name">Fuel<small>Cash at home</small></span><span class="tx__amt tnum">− Rs 5,000</span></li>
+            <li class="tx__row"><span class="ava" style="--c:#C7A86B">E</span><span class="tx__name">Electricity bill<small>Mobile wallet</small></span><span class="tx__amt tnum">− Rs 9,000</span></li>
+            <li class="tx__row" data-match><span class="ava" style="--c:#C98B6A">F</span><span class="tx__name">Fuel<small>Bank account</small></span><span class="tx__amt tnum">− Rs 4,000</span></li>
+            <li class="tx__row"><span class="ava" style="--c:#766F66">S</span><span class="tx__name">School fees<small>Bank account</small></span><span class="tx__amt tnum">− Rs 15,000</span></li>
+          </ul>
+          <p class="scr__foot"><span class="tnum">2 results · Rs 9,000</span></p>
+          <div class="actions"><span class="ghostbtn">Import from Google Sheet</span><span class="ghostbtn">Export CSV</span></div>
+        </div>
+      </div></div></figure>
+    </article>
+
+    <!-- 3 CATEGORIES -->
+    <article class="step" data-step="categories">
+      <div class="step__text">
+        <p class="step__num">03 · Categories</p>
+        <h3>See inside every category.</h3>
+        <p>Group spending your way with sub-categories, drag them into the order that makes sense to you, and drill down to see exactly what makes up each total.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr" data-screen="categories" aria-label="Sample Categories screen">
+          <div class="scr__head"><span class="scr__title">Categories</span><span class="scr__meta">November</span></div>
+          <div class="cat cat--open"><span class="ava" style="--c:#6E8B74">G</span><span class="cat__name">Groceries<small>4 sub-categories</small></span><span class="cat__amt tnum">Rs 30,000</span></div>
+          <ul class="sub" data-sub>
+            <li class="sub__row" data-drag><span class="grip" aria-hidden="true"></span><span class="sub__name">Atta &amp; rice</span><span class="sub__amt tnum">Rs 10,000</span><span class="bar"><i style="--w:.33"></i></span></li>
+            <li class="sub__row"><span class="grip" aria-hidden="true"></span><span class="sub__name">Vegetables</span><span class="sub__amt tnum">Rs 8,000</span><span class="bar"><i style="--w:.27"></i></span></li>
+            <li class="sub__row"><span class="grip" aria-hidden="true"></span><span class="sub__name">Dairy</span><span class="sub__amt tnum">Rs 7,000</span><span class="bar"><i style="--w:.23"></i></span></li>
+            <li class="sub__row"><span class="grip" aria-hidden="true"></span><span class="sub__name">Meat</span><span class="sub__amt tnum">Rs 5,000</span><span class="bar"><i style="--w:.17"></i></span></li>
+          </ul>
+          <div class="cat"><span class="ava" style="--c:#C7A86B">U</span><span class="cat__name">Utilities<small>3 sub-categories</small></span><span class="cat__amt tnum">Rs 18,000</span></div>
+          <div class="cat"><span class="ava" style="--c:#C98B6A">T</span><span class="cat__name">Transport<small>2 sub-categories</small></span><span class="cat__amt tnum">Rs 12,000</span></div>
+        </div>
+      </div></div></figure>
+    </article>
+
+    <!-- 4 BUDGETS -->
+    <article class="step" data-step="budgets">
+      <div class="step__text">
+        <p class="step__num">04 · Budgets</p>
+        <h3>Budgets that carry over.</h3>
+        <p>Set a monthly limit for each category and watch it fill as you spend. Turn on rollover and whatever you didn't use this month moves into the next.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr" data-screen="budgets" aria-label="Sample Budgets screen">
+          <div class="scr__head"><span class="scr__title">Budgets</span><span class="scr__meta">November</span></div>
+          <div class="bud"><p class="bud__top"><span>Groceries</span><span class="tnum">Rs 30,000 of 35,000</span></p><span class="bar bar--lg"><i style="--w:.86"></i></span></div>
+          <div class="bud"><p class="bud__top"><span>Transport</span><span class="tnum">Rs 12,000 of 15,000</span></p><span class="bar bar--lg"><i style="--w:.8"></i></span></div>
+          <div class="bud"><p class="bud__top"><span>Dining out</span><span class="tnum">Rs 5,000 of 11,000</span></p><span class="bar bar--lg"><i style="--w:.45"></i></span>
+            <p class="tag tag--gold" data-rollover>Rs 3,000 rolled over from October</p></div>
+          <div class="bud"><p class="bud__top"><span>Utilities</span><span class="tnum">Rs 18,000 of 20,000</span></p><span class="bar bar--lg"><i style="--w:.9"></i></span></div>
+        </div>
+      </div></div></figure>
+    </article>
+
+    <!-- 5 GOALS -->
+    <article class="step" data-step="goals">
+      <div class="step__text">
+        <p class="step__num">05 · Savings goals</p>
+        <h3>Save for what's next.</h3>
+        <p>Give each goal a target and add to it as you go. Seeing the progress is what keeps a family saving, month after month.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr" data-screen="goals" aria-label="Sample Savings goals screen">
+          <div class="scr__head"><span class="scr__title">Savings goals</span><span class="scr__meta">3 active</span></div>
+          <div class="goal"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" class="ring__bg"/><circle cx="20" cy="20" r="16" class="ring__fg" pathLength="100" style="--v:75"/></svg><span class="goal__name">Eid shopping<small class="tnum">Rs 30,000 of 40,000</small></span><span class="goal__pct tnum">75%</span></div>
+          <div class="goal"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" class="ring__bg"/><circle cx="20" cy="20" r="16" class="ring__fg" pathLength="100" style="--v:60"/></svg><span class="goal__name">School fees<small class="tnum">Rs 36,000 of 60,000</small></span><span class="goal__pct tnum">60%</span></div>
+          <div class="goal"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" class="ring__bg"/><circle cx="20" cy="20" r="16" class="ring__fg" pathLength="100" style="--v:40"/></svg><span class="goal__name">Emergency fund<small class="tnum">Rs 120,000 of 300,000</small></span><span class="goal__pct tnum">40%</span></div>
+        </div>
+      </div></div></figure>
+    </article>
+
+    <!-- 6 ANALYTICS -->
+    <article class="step" data-step="analytics">
+      <div class="step__text">
+        <p class="step__num">06 · Analytics &amp; reports</p>
+        <h3>Any date range, at a glance.</h3>
+        <p>Pick this month, the last six months or your own custom date range and see income against expense. Turn it into a report when you want to look back properly.</p>
+      </div>
+      <figure class="step__fig"><div class="phone"><div class="phone__bar"><span>9:41</span><span class="phone__pill"></span><span>Expenzo</span></div><div class="phone__screens">
+        <div class="scr" data-screen="analytics" aria-label="Sample Analytics screen">
+          <div class="scr__head"><span class="scr__title">Analytics</span><span class="chip is-on tnum" data-range>1 Jun – 30 Nov</span></div>
+          <div class="legend"><span><i style="--c:#6E8B74"></i>Income</span><span><i style="--c:#C98B6A"></i>Expense</span></div>
+          <div class="chart" data-chart>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.9"></i><span>Jun</span></div>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.82"></i><span>Jul</span></div>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.96"></i><span>Aug</span></div>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.79"></i><span>Sep</span></div>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.85"></i><span>Oct</span></div>
+            <div class="chart__m"><i class="in" style="--h:.83"></i><i class="out" style="--h:.77"></i><span>Nov</span></div>
+          </div>
+          <p class="scr__foot">Six months · income <strong class="tnum">Rs 1,200,000</strong> · expense <strong class="tnum">Rs 1,223,000</strong></p>
+          <div class="actions"><span class="ghostbtn">View report</span><span class="ghostbtn">Export CSV</span></div>
+        </div>
+      </div></div></figure>
+    </article>
+  </div>
+
+  <!-- the quieter extras -->
+  <div class="wrap extras">
+    <article class="extra" data-reveal>
+      <div class="mini" data-mini>
+        <p class="mini__label">Household balance</p>
+        <p class="mini__val tnum">Rs 159,500</p>
+        <span class="bar"><i style="--w:.62"></i></span>
+      </div>
+      <h3>Easy on the eyes at night</h3>
+      <p>A warm dark mode for late-evening bookkeeping.</p>
+      <button class="toggle" type="button" aria-pressed="false" data-dark-toggle>Preview dark mode</button>
+    </article>
+    <article class="extra" data-reveal style="--i:1">
+      <div class="homescreen" aria-hidden="true">
+        <span class="app"></span><span class="app"></span>
+        <span class="app app--ex"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#6E8B74"/><g transform="translate(19 19) scale(.62)"><path d="M50 20 L80 42 V80 H20 V42 Z" stroke="#FFFDFC" stroke-width="7" stroke-linejoin="round" fill="none"/><line x1="28" y1="58" x2="72" y2="58" stroke="#F4E9DD" stroke-width="5.5" stroke-linecap="round"/><circle cx="28" cy="58" r="6" fill="#C7A86B"/><circle cx="72" cy="58" r="6" fill="#C7A86B"/></g></svg></span>
+        <span class="app"></span>
+      </div>
+      <h3>Installs like an app</h3>
+      <p>Add Expenzo to your phone's home screen straight from the browser. No app store needed.</p>
+    </article>
+    <article class="extra" data-reveal style="--i:2">
+      <div class="fx">
+        <p><span>Savings (USD)</span><strong class="tnum">$500</strong></p>
+        <p class="fx__rate"><span>Your rate</span><span class="tnum">1 USD = Rs 280</span></p>
+        <p class="fx__total"><span>In your total</span><strong class="tnum">Rs 140,000</strong></p>
+      </div>
+      <h3>More than one currency</h3>
+      <p>PKR is the default. Keep accounts in other currencies too, and totals convert at exchange rates you set.</p>
+    </article>
+  </div>
+
+  <div class="wrap soon" aria-labelledby="soon-title">
+    <p class="soon__label" id="soon-title"><span class="badge badge--soon">Coming soon</span> Planned, not available yet:</p>
+    <ul class="soon__list">
+      <li>Siri voice entry</li>
+      <li>Receipt scanning</li>
+      <li>Shared household access</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ HOW IT WORKS -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap how__grid">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps to a clear month.</h2>
+    </div>
+    <ol class="path" data-path>
+      <li class="path__line" aria-hidden="true"><span class="path__ink" data-ink></span><span class="path__rider" data-rider></span></li>
+      <li class="path__step"><span class="path__num">1</span><div><h3>Open Expenzo and sign in</h3><p>With email or Google. It runs in your browser, on phone or laptop.</p></div></li>
+      <li class="path__step"><span class="path__num">2</span><div><h3>Add your accounts</h3><p>Bank, cash and wallets, or import the Google Sheet you already keep.</p></div></li>
+      <li class="path__step"><span class="path__num">3</span><div><h3>Record day to day</h3><p>Add entries as they happen, and watch budgets and goals fill in.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div>
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Good to know.</h2>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>Does it connect to my bank?</summary>
+        <p>No. You add entries yourself, or import them from a Google Sheet. Expenzo never asks for your bank login.</p>
+      </details>
+      <details>
+        <summary>Who can see my data?</summary>
+        <p>Your data is stored securely with Google Firebase, under your own account. Other Expenzo users can't see it.</p>
+      </details>
+      <details>
+        <summary>Do I need to download it from an app store?</summary>
+        <p>No. Open Expenzo in your phone's browser and add it to your home screen. It then opens like any other app.</p>
+      </details>
+      <details>
+        <summary>Can I use currencies other than rupees?</summary>
+        <p>Yes. PKR is the default, and you can keep accounts in other currencies. Totals convert at exchange rates you set yourself.</p>
+      </details>
+      <details>
+        <summary>Can my family share one household?</summary>
+        <p>Not yet. Shared household access is coming soon.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta__inner">
+    <svg class="cta__mark" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+      <path d="M50 10 L88 40 V88 H12 V40 Z" stroke="#89A48E" stroke-width="5" stroke-linejoin="round" fill="none"/>
+      <line x1="50" y1="58" x2="50" y2="46" stroke="#89A48E" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="24" y1="58" x2="76" y2="58" stroke="#D59B7B" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="24" cy="58" r="6" fill="#D4B97C"/><circle cx="76" cy="58" r="6" fill="#D4B97C"/>
+    </svg>
+    <h2 id="cta-title">Bring your household into balance.</h2>
+    <p>Open Expenzo in your browser and set up your first account in a few minutes.</p>
+    <a class="btn btn--light" href="https://expenzohome.vercel.app">Open Expenzo</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p><strong>Expenzo</strong> · Household income and expense tracking, in rupees.</p>
+    <p>All amounts on this page are sample figures.</p>
+  </div>
+</footer>
+</body>
+</html>
